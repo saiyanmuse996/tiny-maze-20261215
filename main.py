@@ -9,11 +9,11 @@ for _ in range(int(next(tokens))):
     grid = "#".join(next(tokens) for _ in range(rows))
     width = cols + 1
     dist = [-1] * len(grid)
-    dist[grid.find("E")] = 0
-    queue = [grid.find("E")]
-    for node in queue:
+    q = [grid.find("E")]
+    dist[q[0]] = 0
+    for node in q:
         for nxt in (node + 1, node - 1, node + width, node - width):
             if 0 <= nxt < len(grid) and grid[nxt] != "#" and dist[nxt] == -1:
                 dist[nxt] = dist[node] + 1
-                queue.append(nxt)
+                q.append(nxt)
     out.write(str(dist[grid.find("S")]) + "\n")
