@@ -1,19 +1,8 @@
-import os
-
-name = os.listdir("/input")[0]
-tokens = iter(open("/input/" + name).read().split())
-out = open("/output/" + name.replace(".in", ".out"), "w")
-for _ in range(int(next(tokens))):
-    rows = int(next(tokens))
-    cols = int(next(tokens))
-    grid = "#".join(next(tokens) for _ in range(rows))
-    width = cols + 1
-    dist = [-1] * len(grid)
-    q = [grid.find("E")]
-    dist[q[0]] = 0
-    for node in q:
-        for nxt in (node + 1, node - 1, node + width, node - width):
-            if 0 <= nxt < len(grid) and grid[nxt] != "#" and dist[nxt] == -1:
-                dist[nxt] = dist[node] + 1
-                q.append(nxt)
-    out.write(str(dist[grid.find("S")]) + "\n")
+from glob import*
+f=glob('/input/*')[0];t=iter(open(f).read().split());n=next;o=open('/output/'+f[7:-3]+'.out','w')
+for _ in[0]*int(n(t)):
+ r,c=int(n(t)),int(n(t));w=c+1;g='#'.join(n(t)for _ in[0]*r)+'#'*w;q=[g.find('S')];d={q[0]:0}
+ for x in q:
+  for m in x+1,x-1,x+w,x-w:
+   if g[m]!='#'and m not in d:d[m]=d[x]+1;q+=m,
+ print(d.get(g.find('E'),-1),file=o)
